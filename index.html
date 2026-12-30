@@ -1,0 +1,545 @@
+
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALEXANDROAR | Live Starting</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="live-screen">
+
+  <div class="background"></div>
+  <div class="background-overlay"></div>
+
+  <canvas id="particles"></canvas>
+
+  <!-- PERSONAGEM 3D -->
+  <canvas id="characterCanvas"></canvas>
+
+  <!-- MENSAGEM DE INSCRIÇÃO -->
+  <div class="subscribe-message" id="subscribeMessage" aria-live="polite">
+    <div class="subscribe-message-inner">
+      <span class="subscribe-eyebrow">
+        <span class="subscribe-dot"></span>
+        RECADO DO PEQUENO VIAJANTE
+      </span>
+
+      <strong id="subscribeTitle">EI, VOCÊ AÍ!</strong>
+
+      <p id="subscribeText">
+        Que tal se inscrever no canal e fazer parte dessa aventura?
+      </p>
+
+      <div class="subscribe-signature">
+        <span></span>
+        ALEXANDROAR
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scanlines"></div>
+  <div class="screen-vignette"></div>
+
+  <!-- MOLDURA -->
+  <div class="hud-frame">
+    <div class="corner top-left"></div>
+    <div class="corner top-right"></div>
+    <div class="corner bottom-left"></div>
+    <div class="corner bottom-right"></div>
+  </div>
+
+  <!-- HUD SUPERIOR -->
+  <div class="hud hud-left">
+    <span class="hud-dot"></span>
+    <span>SYSTEM ONLINE</span>
+    <span class="hud-line"></span>
+    <small>GAMING INTERFACE</small>
+  </div>
+
+  <div class="hud hud-right">
+    <span class="signal"></span>
+    <span>LIVE SYSTEM</span>
+    <span class="hud-line"></span>
+    <small>CHANNEL: ALEXANDROAR</small>
+  </div>
+
+  <!-- MARCADORES -->
+  <div class="target target-one"><span></span></div>
+  <div class="target target-two"><span></span></div>
+
+  <!-- PC GAMER - CANTO INFERIOR ESQUERDO -->
+  <div class="pc-gamer-holo">
+    <div class="pc-glow"></div>
+
+    <svg class="pc-gamer" viewBox="0 0 500 520"
+         xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+        <linearGradient id="pcCase" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#34445c"/>
+          <stop offset="35%" stop-color="#111e32"/>
+          <stop offset="100%" stop-color="#050a14"/>
+        </linearGradient>
+
+        <linearGradient id="pcGlass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#48eaff" stop-opacity=".2"/>
+          <stop offset="50%" stop-color="#168dff" stop-opacity=".04"/>
+          <stop offset="100%" stop-color="#b45cff" stop-opacity=".2"/>
+        </linearGradient>
+
+        <linearGradient id="pcRGB" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#48eaff"/>
+          <stop offset="50%" stop-color="#168dff"/>
+          <stop offset="100%" stop-color="#b45cff"/>
+        </linearGradient>
+
+        <linearGradient id="pcMetal" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#60738d"/>
+          <stop offset="50%" stop-color="#1b293e"/>
+          <stop offset="100%" stop-color="#080e19"/>
+        </linearGradient>
+
+        <filter id="pcGlow">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+
+        <filter id="pcSoftGlow">
+          <feGaussianBlur stdDeviation="12"/>
+        </filter>
+      </defs>
+
+      <ellipse cx="255" cy="474" rx="150" ry="16"
+        fill="#168dff" opacity=".25" filter="url(#pcSoftGlow)"/>
+
+      <path d="M115 441 L365 441 L390 462 L132 462 Z"
+        fill="#080e1a" stroke="#344e6b" stroke-width="2"/>
+
+      <path d="M132 462 L390 462"
+        stroke="url(#pcRGB)" stroke-width="3" filter="url(#pcGlow)"/>
+
+      <path d="M332 78 L382 105 L382 432 L332 441 Z"
+        fill="#080e19" stroke="#536c89" stroke-width="2"/>
+
+      <path d="M118 82 L332 72 L382 105 L382 432 L118 442 Z"
+        fill="url(#pcCase)" stroke="url(#pcRGB)" stroke-width="3"/>
+
+      <path d="M133 100 L322 92 L322 414 L133 426 Z"
+        fill="url(#pcGlass)" stroke="#6a9bbd" stroke-width="2"/>
+
+      <path d="M145 105 L225 101 L145 280 Z"
+        fill="#fff" opacity=".045"/>
+
+      <path d="M307 100 L315 100 L315 405"
+        stroke="#48eaff" stroke-width="2" opacity=".35"/>
+
+      <path d="M155 124 L300 116 L300 392 L155 402 Z"
+        fill="#0a1425" stroke="#344b69" stroke-width="2"/>
+
+      <path d="M165 135 L180 135 L180 180 L205 180
+               M285 130 L285 165 L270 165"
+        fill="none" stroke="#168dff" stroke-width="2" opacity=".6"/>
+
+      <!-- WATER COOLER -->
+      <rect x="176" y="143" width="76" height="76"
+        rx="9" fill="#111d30" stroke="#59738e" stroke-width="2"/>
+
+      <circle cx="214" cy="181" r="30"
+        fill="#091323" stroke="#48eaff" stroke-width="2"/>
+
+      <circle class="pc-pump-ring" cx="214" cy="181" r="23"
+        fill="none" stroke="url(#pcRGB)" stroke-width="3"/>
+
+      <circle cx="214" cy="181" r="14"
+        fill="#142b47" stroke="#168dff" stroke-width="2"/>
+
+      <circle cx="214" cy="181" r="5"
+        fill="#48eaff" filter="url(#pcGlow)"/>
+
+      <path d="M214 143 L214 130 L265 130 L265 105"
+        fill="none" stroke="#536d8b" stroke-width="5"/>
+
+      <path d="M224 143 L224 135 L274 135 L274 105"
+        fill="none" stroke="#263e59" stroke-width="5"/>
+
+      <!-- MEMÓRIAS RAM -->
+      <rect x="266" y="151" width="10" height="100" rx="3"
+        fill="#14233a" stroke="#48eaff" stroke-width="1.5"/>
+
+      <rect x="281" y="150" width="10" height="101" rx="3"
+        fill="#14233a" stroke="#b45cff" stroke-width="1.5"/>
+
+      <path class="pc-ram-light" d="M271 160 L271 238"
+        stroke="#48eaff" stroke-width="3" filter="url(#pcGlow)"/>
+
+      <path class="pc-ram-light" d="M286 160 L286 238"
+        stroke="#b45cff" stroke-width="3" filter="url(#pcGlow)"/>
+
+      <!-- PLACA DE VÍDEO -->
+      <path d="M155 280 L290 274 L290 328 L155 335 Z"
+        fill="url(#pcMetal)" stroke="#657c99" stroke-width="2"/>
+
+      <path d="M164 288 L281 282"
+        stroke="url(#pcRGB)" stroke-width="3" filter="url(#pcGlow)"/>
+
+      <g class="pc-gpu-fan">
+        <circle cx="195" cy="308" r="17"
+          fill="#07101d" stroke="#48eaff" stroke-width="2"/>
+        <circle cx="195" cy="308" r="5" fill="#48eaff"/>
+        <path d="M195 304 Q182 289 191 292 Q203 294 198 304
+                 M199 308 Q214 296 210 308 Q208 320 199 312
+                 M191 312 Q178 324 180 311 Q182 301 191 304"
+          fill="#168dff" opacity=".7"/>
+      </g>
+
+      <g class="pc-gpu-fan">
+        <circle cx="251" cy="305" r="17"
+          fill="#07101d" stroke="#b45cff" stroke-width="2"/>
+        <circle cx="251" cy="305" r="5" fill="#b45cff"/>
+        <path d="M251 301 Q238 286 247 289 Q259 291 254 301
+                 M255 305 Q270 293 266 305 Q264 317 255 309
+                 M247 309 Q234 321 236 308 Q238 298 247 301"
+          fill="#b45cff" opacity=".7"/>
+      </g>
+
+      <!-- TRÊS VENTOINHAS FRONTAIS -->
+      <g class="pc-fan pc-fan-one">
+        <circle cx="344" cy="154" r="24"
+          fill="#080e1b" stroke="#48eaff" stroke-width="3"/>
+        <circle cx="344" cy="154" r="17"
+          fill="none" stroke="#168dff" stroke-width="2"/>
+        <path d="M344 151 Q327 132 338 137 Q354 139 347 151
+                 M347 154 Q366 137 362 151 Q359 166 347 157
+                 M341 157 Q323 173 326 158 Q329 145 341 151"
+          fill="#48eaff" opacity=".75"/>
+        <circle cx="344" cy="154" r="5" fill="#48eaff"/>
+      </g>
+
+      <g class="pc-fan pc-fan-two">
+        <circle cx="344" cy="231" r="24"
+          fill="#080e1b" stroke="#168dff" stroke-width="3"/>
+        <circle cx="344" cy="231" r="17"
+          fill="none" stroke="#48eaff" stroke-width="2"/>
+        <path d="M344 228 Q327 209 338 214 Q354 216 347 228
+                 M347 231 Q366 214 362 228 Q359 243 347 234
+                 M341 234 Q323 250 326 235 Q329 222 341 228"
+          fill="#168dff" opacity=".75"/>
+        <circle cx="344" cy="231" r="5" fill="#168dff"/>
+      </g>
+
+      <g class="pc-fan pc-fan-three">
+        <circle cx="344" cy="308" r="24"
+          fill="#080e1b" stroke="#b45cff" stroke-width="3"/>
+        <circle cx="344" cy="308" r="17"
+          fill="none" stroke="#b45cff" stroke-width="2"/>
+        <path d="M344 305 Q327 286 338 291 Q354 293 347 305
+                 M347 308 Q366 291 362 305 Q359 320 347 311
+                 M341 311 Q323 327 326 312 Q329 299 341 305"
+          fill="#b45cff" opacity=".75"/>
+        <circle cx="344" cy="308" r="5" fill="#b45cff"/>
+      </g>
+
+      <path d="M160 350 L160 385 L290 380"
+        fill="none" stroke="#263c58" stroke-width="2"/>
+
+      <path d="M167 390 L285 385"
+        stroke="#48eaff" stroke-width="1" opacity=".5"/>
+
+      <path d="M135 417 L320 407"
+        stroke="url(#pcRGB)" stroke-width="3" filter="url(#pcGlow)"/>
+
+      <circle cx="343" cy="382" r="7"
+        fill="#07101c" stroke="#48eaff" stroke-width="1.5"/>
+
+      <circle cx="343" cy="382" r="3"
+        fill="#48eaff" filter="url(#pcGlow)"/>
+
+      <path d="M118 90 L332 80"
+        stroke="url(#pcRGB)" stroke-width="3" filter="url(#pcGlow)"/>
+
+      <path d="M142 442 L157 442 L153 457 L137 457 Z"
+        fill="#101b2c"/>
+
+      <path d="M344 439 L361 438 L367 453 L350 455 Z"
+        fill="#101b2c"/>
+
+    </svg>
+
+    <div class="pc-caption">
+      <span>GAMING STATION</span>
+      <span>RGB SYSTEM</span>
+    </div>
+  </div>
+
+  <!-- CONTROLE DUALSHOCK 4 - DIREITA -->
+  <div class="gamepad-holo">
+    <div class="gamepad-light"></div>
+
+    <svg class="gamepad" viewBox="0 0 500 320"
+         xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+        <linearGradient id="ds4Body" x1="0" y1="0" x2=".8" y2="1">
+          <stop offset="0%" stop-color="#45536a"/>
+          <stop offset="25%" stop-color="#202c40"/>
+          <stop offset="65%" stop-color="#111a2a"/>
+          <stop offset="100%" stop-color="#050914"/>
+        </linearGradient>
+
+        <linearGradient id="ds4Edge" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#48eaff"/>
+          <stop offset="50%" stop-color="#168dff"/>
+          <stop offset="100%" stop-color="#b45cff"/>
+        </linearGradient>
+
+        <linearGradient id="ds4Touch" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#263950"/>
+          <stop offset="100%" stop-color="#080e1a"/>
+        </linearGradient>
+
+        <linearGradient id="ds4Light" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#48eaff"/>
+          <stop offset="50%" stop-color="#168dff"/>
+          <stop offset="100%" stop-color="#b45cff"/>
+        </linearGradient>
+
+        <filter id="ds4Glow">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- GATILHOS -->
+      <path d="M145 94 L135 52 Q133 40 150 39 L198 54 L203 88 Z"
+        fill="#111b2d" stroke="#536b87" stroke-width="2"/>
+
+      <path d="M355 94 L365 52 Q367 40 350 39 L302 54 L297 88 Z"
+        fill="#111b2d" stroke="#536b87" stroke-width="2"/>
+
+      <path d="M149 52 L190 65 M351 52 L310 65"
+        stroke="#48eaff" stroke-width="3" opacity=".65"/>
+
+      <!-- CORPO -->
+      <path d="
+        M169 78 Q200 65 250 73 Q300 65 331 78
+        Q368 88 388 122 Q404 150 421 205
+        L434 246 Q439 269 420 277 Q399 286 383 266
+        L337 213 Q250 240 163 213 L117 266
+        Q101 286 80 277 Q61 269 66 246 L79 205
+        Q96 150 112 122 Q132 88 169 78 Z"
+        fill="url(#ds4Body)" stroke="url(#ds4Edge)"
+        stroke-width="3" filter="url(#ds4Glow)"/>
+
+      <path d="M132 112 Q250 65 368 112"
+        fill="none" stroke="#91c8ed" stroke-width="3" opacity=".16"/>
+
+      <path d="M90 225 Q100 260 119 264"
+        fill="none" stroke="#48eaff" stroke-width="2" opacity=".65"/>
+
+      <path d="M410 225 Q400 260 381 264"
+        fill="none" stroke="#b45cff" stroke-width="2" opacity=".65"/>
+
+      <!-- TOUCHPAD -->
+      <rect x="207" y="91" width="86" height="65"
+        rx="10" fill="url(#ds4Touch)" stroke="#627b9b" stroke-width="2"/>
+
+      <rect x="213" y="97" width="74" height="53"
+        rx="7" fill="none" stroke="#48eaff" stroke-width=".8" opacity=".45"/>
+
+      <path d="M250 99 L250 148"
+        stroke="#7892ad" stroke-width=".8" opacity=".35"/>
+
+      <path class="touch-glow" d="M225 157 L275 157"
+        stroke="url(#ds4Light)" stroke-width="3"
+        stroke-linecap="round" filter="url(#ds4Glow)"/>
+
+      <!-- SHARE -->
+      <rect x="177" y="111" width="17" height="5"
+        rx="2.5" fill="#8295ad" transform="rotate(-18 177 111)"/>
+
+      <text x="185" y="130" font-size="7"
+        fill="#91a9c5" text-anchor="middle">SHARE</text>
+
+      <!-- OPTIONS -->
+      <rect x="306" y="111" width="17" height="5"
+        rx="2.5" fill="#8295ad" transform="rotate(18 306 111)"/>
+
+      <text x="315" y="130" font-size="7"
+        fill="#91a9c5" text-anchor="middle">OPTIONS</text>
+
+      <!-- DIRECIONAL -->
+      <g class="dpad">
+        <path d="M124 140 L145 140 L145 162 L166 162
+                 L166 183 L145 183 L145 205 L124 205
+                 L124 183 L103 183 L103 162 L124 162 Z"
+          fill="#111b2b" stroke="#71849c" stroke-width="1.5"/>
+
+        <path d="M134 145 L134 200 M108 172 L161 172"
+          stroke="#465b74" stroke-width="1"/>
+
+        <path d="M134 145 L134 154"
+          stroke="#48eaff" stroke-width="2" filter="url(#ds4Glow)"/>
+      </g>
+
+      <!-- ANALÓGICOS -->
+      <g class="analog-left">
+        <circle cx="195" cy="204" r="30"
+          fill="#080d17" stroke="#536a84" stroke-width="2"/>
+        <circle cx="195" cy="204" r="24"
+          fill="#263449" stroke="#607c9d" stroke-width="2"/>
+        <circle cx="195" cy="204" r="17"
+          fill="#101b2d" stroke="#48eaff" stroke-width="1.5"/>
+        <circle cx="195" cy="204" r="11" fill="#34465e"/>
+      </g>
+
+      <g class="analog-right">
+        <circle cx="305" cy="204" r="30"
+          fill="#080d17" stroke="#536a84" stroke-width="2"/>
+        <circle cx="305" cy="204" r="24"
+          fill="#263449" stroke="#607c9d" stroke-width="2"/>
+        <circle cx="305" cy="204" r="17"
+          fill="#101b2d" stroke="#b45cff" stroke-width="1.5"/>
+        <circle cx="305" cy="204" r="11" fill="#34465e"/>
+      </g>
+
+      <!-- BOTÕES PLAYSTATION -->
+      <g class="ps-buttons">
+
+        <g class="pad-button btn-triangle">
+          <circle cx="365" cy="137" r="13"
+            fill="#111b2b" stroke="#647b98" stroke-width="1.5"/>
+          <path d="M365 129 L372 142 L358 142 Z"
+            fill="none" stroke="#48eaff" stroke-width="2"/>
+        </g>
+
+        <g class="pad-button btn-circle">
+          <circle cx="391" cy="164" r="13"
+            fill="#111b2b" stroke="#647b98" stroke-width="1.5"/>
+          <circle cx="391" cy="164" r="6"
+            fill="none" stroke="#ed65a8" stroke-width="2"/>
+        </g>
+
+        <g class="pad-button btn-cross">
+          <circle cx="339" cy="164" r="13"
+            fill="#111b2b" stroke="#647b98" stroke-width="1.5"/>
+          <path d="M334 159 L344 169 M344 159 L334 169"
+            stroke="#168dff" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+
+        <g class="pad-button btn-square">
+          <circle cx="365" cy="191" r="13"
+            fill="#111b2b" stroke="#647b98" stroke-width="1.5"/>
+          <rect x="359" y="185" width="12" height="12"
+            fill="none" stroke="#b45cff" stroke-width="2"/>
+        </g>
+
+      </g>
+
+      <!-- BARRA LUMINOSA -->
+      <path class="lightbar" d="M224 77 Q250 71 276 77"
+        fill="none" stroke="url(#ds4Light)"
+        stroke-width="5" stroke-linecap="round"
+        filter="url(#ds4Glow)"/>
+
+    </svg>
+
+    <div class="controller-caption">
+      <span>GAMING DEVICE</span>
+      <span>DUAL CONTROL SYSTEM</span>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO CENTRAL -->
+  <section class="content">
+
+    <div class="top-label">
+      <span class="top-line"></span>
+      <span>PREPARAÇÃO DA TRANSMISSÃO</span>
+      <span class="top-line"></span>
+    </div>
+
+    <h1 class="main-title">A LIVE JÁ VAI COMEÇAR</h1>
+
+    <p class="subtitle">
+      PREPARE-SE. A EXPERIÊNCIA VAI COMEÇAR.
+    </p>
+
+    <!-- EQUALIZADOR -->
+    <div class="equalizer">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
+
+    <!-- STATUS -->
+    <div class="status">
+      <span class="status-light"></span>
+      <span id="statusText">INICIALIZANDO SISTEMA</span>
+    </div>
+
+    <!-- CARREGAMENTO -->
+    <div class="loading-container">
+      <div class="loading-track">
+        <div class="loading-progress"></div>
+      </div>
+
+      <div class="loading-info">
+        <span>ESTABELECENDO CONEXÃO</span>
+        <span id="loadingPercent">00%</span>
+      </div>
+    </div>
+
+    <!-- CANAL -->
+    <div class="bottom-channel">
+      <span class="channel-icon">◈</span>
+      <span>TWITCH</span>
+      <span class="channel-divider"></span>
+      <strong>ALEXANDROAR</strong>
+    </div>
+
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+
+    <div class="footer-left">
+      <span class="footer-indicator"></span>
+      SISTEMA DE TRANSMISSÃO ATIVO
+    </div>
+
+    <div class="footer-center">
+      WELCOME TO THE GAME
+    </div>
+
+    <div class="footer-right">
+      <span>CYBER INTERFACE</span>
+      <span class="footer-version">V.01</span>
+    </div>
+
+  </footer>
+
+  <div class="intro-flash"></div>
+
+</main>
+
+<!-- BIBLIOTECA 3D -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<!-- ANIMAÇÕES DO PROJETO -->
+<script src="script.js"></script>
+
+</body>
+</html>
